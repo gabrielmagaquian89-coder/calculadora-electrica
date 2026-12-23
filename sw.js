@@ -1,10 +1,10 @@
 /* Service worker: cache de los archivos de la app.
    Si cambiás algún archivo, subí el número de VERSION para que se actualice. */
-const VERSION = 'calc-electrica-v1';
+const VERSION = 'calc-electrica-v2';
 const ARCHIVOS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS.map(a => new Request(a, { cache: 'reload' })))));
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {
